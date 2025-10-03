@@ -1,12 +1,26 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { faker } from  '@faker-js/faker';
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
+
 })
 export class App {
-  protected readonly title = signal('typing');
+  randomLetter = faker.lorem.sentence();
+  enteredText = '';
+  
+  onInputEnter(value: string) {
+    this.enteredText = value;
+  }
+  
+  compareLetter(enteredText: string, randomLetter: string){
+    if (!enteredText) {
+      return 'pending';
+    };
+
+    return randomLetter === enteredText ? 'correct' : 'incorrect';
+  }
 }
